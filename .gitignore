@@ -1,0 +1,13 @@
+assets/.DS_Store
+assets/images/.DS_Store
+public/assets/.DS_Store
+public/assets/images/.DS_Store
+public/assets/threads/.DS_Store
+public/assets/threads/aids-activism/.DS_Store
+public/assets/threads/aids-children/.DS_Store
+public/assets/threads/aids-community/.DS_Store
+public/css/.DS_Store
+.DS_Store
+Supporting Scripts/LAUNCH AQT APP/electron-js-kiosk/package-lock.json
+node_modules
+public/assets/threads/aids-activism/audio
