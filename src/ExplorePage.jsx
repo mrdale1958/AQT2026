@@ -4,8 +4,10 @@ import ExploreBox from './ExploreBox.js';
 class ExplorePage extends React.Component{
 	render() {
 	  return (
-	  	<ExploreBox blockCount='6000'
-									useIIIF='no'/>
+		<div>
+			<ExploreBox blockCount='6000'
+										useIIIF='no'/>
+		</div>
 	  	);
 	}
 }

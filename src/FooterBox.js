@@ -1,5 +1,6 @@
 import React from 'react';
 //import NavButton from './NavButton.js';
+import SearchBox from './SearchBox.js';
 
 class FooterBox extends React.Component{
 	
@@ -37,8 +38,8 @@ class FooterBox extends React.Component{
 				<button className="naviBtn aboutBtn" onClick={() => this.props.onClick('ABOUT')}>ABOUT</button>
 	            <button className="naviBtn exploreBtn" onClick={() => this.props.onClick('EXPLORE')}>EXPLORE</button>
 				<button className="naviBtn namesBtn" onClick={() => this.props.onClick('NAMES')}>NAMES</button>
-	            <button className="naviBtn storiesBtn" onClick={() => this.props.onClick('STORIES')}>STORIES</button>
-	          
+				<SearchBox />
+
 				{home}
             </div>
             );

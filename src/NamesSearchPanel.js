@@ -2,6 +2,8 @@ import React from 'react';
 import SquareKeyboard from './SquareKeyboard';
 import SearchTextInput from './SearchTextInput.js';
 import SearchResults from './SearchResults.js';
+import Keyboard from 'react-simple-keyboard';
+import 'react-simple-keyboard/build/css/index.css';
 
 /***********************************************************
  *
@@ -14,8 +16,23 @@ import SearchResults from './SearchResults.js';
 	handleClick(button) {
 
 	}
-
-	render() { //baz
+	onChange = (input) => {
+		console.log("Input changed", input);
+	  }
+	
+	  onKeyPress = (button) => {
+		console.log("Button pressed", button);
+	  }
+	
+	  render(){
+		return (
+		  <Keyboard
+			onChange={this.onChange}
+			onKeyPress={this.onKeyPress}
+		  />
+		);
+	  }
+	/*render() { //baz
 		return(
 			<div className="search_box">
 				<div>
@@ -37,7 +54,7 @@ import SearchResults from './SearchResults.js';
 			</div>
 	
 		);
-	}
+	}*/
 };
 export default  NamesSearchPanel;
 

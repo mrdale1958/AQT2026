@@ -1,5 +1,5 @@
 import React from 'react';
-import marked from 'marked';
+import { marked } from 'marked';
 
 class Name extends React.Component {
     //componentWillReceiveProps(nextProps) {
