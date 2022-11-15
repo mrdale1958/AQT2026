@@ -3,12 +3,12 @@
 const path = require('path');
 const webpackNodeExternals = require('webpack-node-externals');
 const { merge } = require('webpack-merge');
-const sharedConfig = require('./webpack.shared.config.js');
+const sharedConfig = {}; //require('./webpack.shared.config.js');
 
 let config = {
     target: 'node', // [A]
 
-    entry: './src/server/index.js', // [B]
+    entry: './src/server/server.js', // [B]
 
     output: { // [C]
         path: path.join(__dirname, './build/server'), 
