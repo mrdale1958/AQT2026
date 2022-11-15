@@ -12,6 +12,19 @@ class SearchBox extends React.Component{
     	this.onKeyPress = this.onKeyPress.bind(this);
         this.state = {searching: false};
       }
+      doSearch = term => {
+        fetch('https://reqbin.com/echo/post/json', {
+    method: 'POST',
+    headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ "id": 78912 })
+})
+.then(response => response.json())
+.then(response => console.log(JSON.stringify(response)))
+
+      }
       buttonClickHandler(buttonMessage) {
         console.log("search button clicked")
         this.setState({searching:true})
@@ -21,7 +34,7 @@ class SearchBox extends React.Component{
         console.log("Input changed", input);
       };
     
-      onKeyPress = button => {
+      onKeyPress = button => { 
         console.log("Button pressed", button);
     
         /**
