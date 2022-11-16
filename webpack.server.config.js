@@ -18,6 +18,7 @@ let config = {
     externals: 
       [webpackNodeExternals()] // [D]
     ,
+    mode: 'development',
     module: {
         rules: [{
             test: /\.(css|less)$/, // [E]

@@ -1,9 +1,12 @@
 module.exports = {
-    HOST: "localhost",
+    HOST: "https://aidsquilt.360works.com/fmi/data/v1/databases/PMDB/sessions",
     USER: "root",
-    PASSWORD: "123456",
-    DB: "testdb",
-    dialect: "mysql",
+    authToken: '51f74aff963eb3151f504eab39ff851def286f11ee919f299445',
+    authorizationHeader: "Basic RGF0YUFQSUFjY2VzczpRdWlsdGVyczIwMjAr",
+    DB: "PMDB",
+    dialect: "fmp",
+    queryURL: "https://aidsquilt.360works.com/fmi/data/v1/databases/PMDB/layouts/DataAPI/_find",
+
     pool: {
       max: 5,
       min: 0,

@@ -17,7 +17,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // initialize database connection and api
 const db = require("./models");
-db.sequelize.sync();
+//db.sequelize.sync();
 
 // simple route
 app.get("/", (req, res) => {

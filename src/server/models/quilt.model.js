@@ -1,16 +1,12 @@
-var authToken = '51f74aff963eb3151f504eab39ff851def286f11ee919f299445';
+const dbConfig = require("../config/db.config.js");
 
-var fmpErrorCodes;
+import fmpErrorCodes from `./fmperrorcodes.json` assert { type: `json` };
 
-fetch("./fmperrorcodes.json")
-.then(response => response.json())
-.then(result => {fmpErrorCodes = result})
-.catch(error => console.log('error', error));
 
 const logIn = ()  => {
 	var authHeaders = new Headers();
 	authHeaders.append("Content-Type", "application/json");
-	authHeaders.append("Authorization", "Basic RGF0YUFQSUFjY2VzczpRdWlsdGVyczIwMjAr");
+	authHeaders.append("Authorization", dbConfig.authorizationHeader);
 
 	var authRequestOptions = {
 			method: 'POST',
@@ -18,11 +14,11 @@ const logIn = ()  => {
 	      // redirect: 'follow'
 	};
 
-	fetch("https://aidsquilt.360works.com/fmi/data/v1/databases/PMDB/sessions", authRequestOptions)
+	fetch(dbConfig.HOST, authRequestOptions)
 	.then(response => response.json())
 	.then(result => {
 		//console.log(result);
-		authToken=result.response.token;
+		dbConfig.authToken=result.response.token;
 		})
 	.catch(error => console.log('error', error));
 }
@@ -50,21 +46,20 @@ const handleServerErrors = (response) => {
 const logDBError= (message, searchTerm) => {
 	console.log("Fetch error:", searchTerm, message[0].code, fmpErrorCodes[message[0].code]);
 }
+
 const find = (query_string) => {
 	return new Promise(function(resolve, reject) {
 
 		var myHeaders = new Headers();
 		myHeaders.append("Content-Type", "application/json");
 		myHeaders.append("Authorization", "Bearer "+ authToken);
-		let queryURL = "https://aidsquilt.360works.com/fmi/data/v1/databases/PMDB/layouts/DataAPI/_find";
-
 		var requestOptions = {
 			method: 'POST',
 			headers: myHeaders,
 			body: query_string,
 			redirect: 'follow'
 		};
-		fetch(queryURL, requestOptions)
+		fetch(dbConfig.queryURL, requestOptions)
 		.then(handleServerErrors)
 		.then(response => {
 			resolve(response.json());

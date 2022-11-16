@@ -12,13 +12,17 @@ module.exports = {
                 exclude: /node_modules/,
                 use: {
                     loader: 'babel-loader?cacheDirectory=true',
+                }},{
+                test: /\.json$/,
+                use: {
+                    loader: 'json-loader'
+                    }
                 }
                 //,
                 //options: {
                 //    presets: ['@babel/react', '@babel/env'],
                 //    plugins: ['@babel/proposal-class-properties']
                 //  }
-            },
         ],
     },
 
