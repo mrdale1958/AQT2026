@@ -495,14 +495,26 @@ left: 760px;
     left: 43.7%;
 }
 
+.search_bar {
+    width: 100%;
+    height: 34px;
+    font-size: larger;
+    font-weight: bold;
+}
 .search_box {
     background-color: transparent;
-    /*position: relative;
-    top:74px;
-    margin: 0 108px 0 108px;
+    position: fixed;
+    top:20%;
+    width: 80%;
+    margin: auto;
+
+    /*margin: 0 108px 0 108px;
     width: 668px;
     height: 629px;
     display: inline;*/
+}
+.search_box .hg-theme-default .hg-button {
+    height:80px;
 }
 #search_names {
     display: none;

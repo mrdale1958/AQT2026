@@ -7,7 +7,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 const container = document.getElementById('aqttable');
 const root = createRoot(container); // createRoot(container!) if you use TypeScript
-root.hydrate(<React.StrictMode>
+root.render(<React.StrictMode>
   <AQTTable />
 </React.StrictMode>);
 

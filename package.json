@@ -3,18 +3,19 @@
   "version": "1.1.0",
   "description": "reactjs tabletop interface to AIDS Memorial Quilt data",
   "main": "index.js",
+  "homepage": "./",
   "scripts": {
+    "nfstart": "nf start -p 3000",
+    "startbin": "./node_modules/react-scripts/bin/react-scripts.js start",
+    "electron": "electron .",
+    "electron-start": "node --trace-warnings src/electron-wait-react",
+    "react-start": "react-scripts start",
+  
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "clear": "rimraf build",
-    "build:server": "webpack --config webpack.server.config.js",
-    "start:server": "node src/server/server.js",
-    "start:server-old": "node build/server/bundle.js",
-    "dev:server": "nodemon --ignore build --exec 'run-s clear build:server start:server'",
-    "dev:client": "webpack serve --config webpack.client.config.js",
-    "dev": "run-p dev:client dev:server"
+    "eject": "react-scripts eject"
+    
   },
   "author": "Dale MacDonald",
   "license": "ISC",

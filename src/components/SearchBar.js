@@ -6,7 +6,12 @@ import 'react-simple-keyboard/build/css/index.css';
 class SearchBar extends React.Component{
         render(){
             return(
-            <div className="searchBar " >&nbsp;</div>
+                <input
+                    className="search_bar"
+                    value={this.props.input}
+                    placeholder={"Tap on the virtual keyboard to start"}
+                    onChange={this.props.onChangeInput}
+                />
             );
         }
     }

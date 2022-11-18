@@ -23,7 +23,57 @@ class SearchBox extends React.Component{
 })
 .then(response => response.json())
 .then(response => console.log(JSON.stringify(response)))
+{
+  document.getElementById("result_description").innerHTML = "found " + json.response.data.length;
+  let namesList = '';
+  let blocks = json.response.data.map((datum) => {
+    namesList += "<li><a href=#" +
+    datum.fieldData["Block #"] + ">" +
+    datum.fieldData["Panel Listing"] + "</a></li>";
+    return(parseInt(datum.fieldData["Block #"]));
+      });
+  // console.log("block count", blocks.length);
+  uniqueBlocks = blocks.filter(onlyUnique);
+  document.getElementById("search").value = '';
+  //viewer.clearOverlays();
+  overlayInfo = uniqueBlocks.map((blockNum)=> {
+    blockNum -= 1; // fix the mortals counting from 1
+    let column = blockNum % 100;
+    let x = column / 100.0;
+    let row = ( blockNum - column) / 100;
+    let y = row / 100.0;
+    let ribbon = newRedRibbon(blockNum);
 
+    //viewer.addOverlay({
+    //    element: ribbon,
+    //    location: new OpenSeadragon.Point(x,y),
+    //})
+    /* new OpenSeadragon.MouseTracker({
+      element: ribbon,
+      clickHandler: function(event) {
+        var target = event.originalEvent.target;
+        showBlockData(target.id);
+      }
+    }); */
+    return({[blockNum]: [x,y,column, row]});
+  });
+  if (uniqueBlocks.length === 1) {
+    let blockNum = uniqueBlocks[0];
+    let column = (blockNum % 100) - 0.5;
+    let x = column / 100.0;
+    let row = (( blockNum - column) / 100) + 0.5;
+    let y = row / 100.0;
+    document.getElementById("search_term").innerHTML = "";
+    document.getElementById("result_description").innerHTML = "found " + searchTerm + " on block # " + blockNum + ".";
+     
+    /* viewer.viewport.goHome(true);
+    viewer.viewport.panTo(new OpenSeadragon.Point(x,y), false);
+    viewer.viewport.zoomTo(FullSizeBlockZoomLevel); */
+  } else {
+  document.getElementById("result_description").innerHTML = "found " + json.response.data.length + " panels on " + uniqueBlocks.length + " blocks.";
+     // viewer.viewport.goHome(false);
+
+  }
       }
       buttonClickHandler(buttonMessage) {
         console.log("search button clicked")
