@@ -224,6 +224,6 @@ class ExploreBox extends React.Component{
 //                tileSources:   "dz.xml"
 //                }
 ExploreBox.defaultProps = { id:            "2021",
-                tileSources:  "http://localhost:8099/pyramids/uber_quilt_100x60.dzi"
+                tileSources:  "pyramids6000/uber_quilt_100x60.dzi"
                 }
 export default ExploreBox;
