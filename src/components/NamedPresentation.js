@@ -151,7 +151,7 @@ class NamedPresentation extends React.Component{
 	  }
 };
 NamedPresentation.defaultProps = { id:            "2021",
-                tileSources:  "http://localhost:8099/pyramids/"
+                tileSources:  "pyramids6000/"
                 }
 
 export default NamedPresentation;

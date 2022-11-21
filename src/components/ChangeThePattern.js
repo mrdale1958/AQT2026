@@ -7,8 +7,8 @@ class ChangeThePattern extends React.Component{
     render() {
         return(
             <div>
+                <img id="ctpqr" src="assets/images/ctpqr.jpg" />
                 <div className="ctp" >Learn more at ChangeThePattern.org</div>
-                <img src="assets/images/ctpqr.jpg" />
             </div>
         )
     }
