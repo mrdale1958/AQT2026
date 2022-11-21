@@ -1,7 +1,8 @@
 import React from 'react';
-import OpenSeaDragon from 'openseadragon';
+import OpenSeadragon from 'openseadragon';
 import SearchBox from './SearchBox.js';
 //import FactsList from './FactsList.js';
+const FullSizeBlockZoomLevel = 23;
 
 // function loadImage(src) {
 //     return new Promise(function(resolve, reject) {
@@ -31,6 +32,16 @@ class ExploreBox extends React.Component{
         img.width = 20;
         img.id = block_num + 1;
         return img;
+    }
+
+    showBlock(block) {
+        let block_column = (block % 100) - 0.5;
+        let block_x = block_column / 100.0;
+        let block_row = (( block - block_column) / 100) + 0.5;
+        let block_y = block_row / 100.0;
+        this.state.viewer.viewport.goHome(true);
+        this.state.viewer.viewport.panTo(new OpenSeadragon.Point(block_x,block_y), false);
+        this.state.viewer.viewport.zoomTo(FullSizeBlockZoomLevel);
     }
 
     render() {
@@ -90,7 +101,7 @@ class ExploreBox extends React.Component{
     // }
 
     initSeaDragonDZI(){
-        let viewer = OpenSeaDragon({
+        let viewer = OpenSeadragon({
                 id: "openseadragon1", //id + "osd",
                 showNavigationControl: false,
                 prefixUrl: "css/seadragon_images/",

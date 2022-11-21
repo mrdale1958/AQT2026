@@ -62,15 +62,9 @@ class BlockSearchResults extends React.Component{
 			});
 			if (uniqueBlocks.length === 1) {
                     let block = uniqueBlocks[0];
-                    let block_column = (block % 100) - 0.5;
-                    let block_x = block_column / 100.0;
-                    let block_row = (( block - block_column) / 100) + 0.5;
-                    let block_y = block_row / 100.0;
                     this.setState({resultDescription: "found " + "searchTerm" + " on block # " + block + "."});
-                   
-                    viewer.viewport.goHome(true);
-                    viewer.viewport.panTo(new OpenSeadragon.Point(block_x,block_y), false);
-                    viewer.viewport.zoomTo(FullSizeBlockZoomLevel);
+                    this.props.showBlock(block);
+                    
 			}
             return(
             <div>
