@@ -1,6 +1,7 @@
 import React from 'react';
-import SearchBar from './SearchBar.js';
+//import SearchBar from './SearchBar.js';
 import SearchButton from './SearchButton.js';
+import SearchResults from './SearchResults.js';
 import Keyboard from 'react-simple-keyboard';
 import 'react-simple-keyboard/build/css/index.css';
 import QuiltDataService from "../services/quilt.service";
@@ -12,19 +13,33 @@ class SearchBox extends React.Component{
     	this.doSearch = this.doSearch.bind(this);
     	this.onChange = this.onChange.bind(this);
     	this.onKeyPress = this.onKeyPress.bind(this);
-      this.state = {searching: false};
+      this.state = {searching: false, results: false, value: ''};
     }
     doSearch = () => {
-      switch  (this.state.input) {
+      this.setState({searching: false, results:false})
+      console.log("searching for",this.state.value)
+      switch  (typeof(this.state.value)) {
         case 'string':
-          QuiltDataService.getName(this.state.input)
-          .then(response => response.data)
-          .then(response => console.log(JSON.stringify(response)))
-        case 'number':
-          QuiltDataService.getBlock(this.state.input)
-          .then(response => response.data)
-          .then(response => console.log(JSON.stringify(response)))
+          console.log("searching for names including ", this.state.value)
+          QuiltDataService.getName(this.state.value)
+          .then(response => response.data.response.data)
+          .then(searchData => {
+            console.log(JSON.stringify(searchData));
+            this.setState({results: {'blocks': searchData}})
 
+          })
+          .catch(error => console.log('error', error));
+          break
+        case 'number':
+          console.log("searching for block number ", this.state.value)
+          QuiltDataService.getBlock(this.state.value)
+          .then(response => response.data)
+          .then(searchData => {
+            console.log(JSON.stringify(searchData));
+            this.setState({results: {'names': searchData}})
+          })
+          .catch(error => console.log('error', error));
+          break
       }
     }
     buttonClickHandler = buttonMessage => {
@@ -32,14 +47,15 @@ class SearchBox extends React.Component{
       this.setState({searching:true})
     }
     onChange = input => {
-      this.setState({ input });
+      this.setState({ value: input });
       console.log("Input changed", input);
     };
     
     onKeyPress = button => { 
       console.log("Button pressed", button);
       if (button === "{enter}") {
-        this.doSearch()
+        console.log("doing search");
+        this.doSearch();
       }
       /**
        * If you want to handle the shift and caps lock buttons
@@ -48,15 +64,20 @@ class SearchBox extends React.Component{
     };
     onChangeInput = event => {
       const input = event.target.value;
-      this.setState({ input });
-      this.keyboard.setInput(input);
+      this.setState({ value: input });
+      //this.keyboard.setInput(input);
     };
     render() {
-        if (this.state.searching) {
+      if (this.state.searching) {
             return (
             <div className="search_box">
-                
-                <SearchBar onChangeInput={this.onChangeInput} input={this.state.input} />
+                <input 
+                  type="text" 
+                  value={this.state.value} 
+                  onChange={this.onChangeInput}
+                  className="search_bar"
+                  placeholder={"Tap on the virtual keyboard to start"}
+                />
                 <Keyboard onChange={this.onChange}
                   onKeyPress={this.onKeyPress}
                   layout={{
@@ -80,10 +101,19 @@ class SearchBox extends React.Component{
                   }} />
             </div>
             );
+        } else if (this.state.results !== false) {
+          console.log("trying to display", this.state.results);
+          return(
+            <div className="search_box">
+            <SearchResults results= {this.state.results}  viewer={this.props.viewer}/>
+            </div>
+          );
         }
         return (
-            <SearchButton  onClick={this.buttonClickHandler}/>
-            );
+          <div className="search_box">
+         <SearchButton  onClick={this.buttonClickHandler}/>
+         </div>
+        );
     }
 }
 export default SearchBox;

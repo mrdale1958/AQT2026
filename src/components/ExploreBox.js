@@ -1,5 +1,6 @@
 import React from 'react';
 import OpenSeaDragon from 'openseadragon';
+import SearchBox from './SearchBox.js';
 //import FactsList from './FactsList.js';
 
 // function loadImage(src) {
@@ -17,20 +18,37 @@ import OpenSeaDragon from 'openseadragon';
      
 class ExploreBox extends React.Component{
 
-    // constructor(props) {
-    //     super(props)
-    // }
-    
+    constructor(props) {
+         super(props);
+         this.state = {viewer: null };
+    }
+    clearOverlays() {
+        this.state.viewer.clearOverlays();    
+    }
+    newRedRibbon(block_num) {
+        var img = document.createElement("img");
+        img.src = "https://upload.wikimedia.org/wikipedia/commons/6/64/Red_Ribbon.svg";
+        img.width = 20;
+        img.id = block_num + 1;
+        return img;
+    }
+
     render() {
         // let self = this;
         // let { id } = this.props
         return (
-            <div className="ocd-div" ref={node => {this.el = node;}}>
-                
-                <div className="openseadragon" id="openseadragon1"></div>
-                <ul className="ocd-toolbar">
-                   
-                </ul>
+            <div>
+                <div>
+                    <div className="ocd-div" ref={node => {this.el = node;}}>
+                    
+                        <div className="openseadragon" id="openseadragon1"></div>
+                        <ul className="ocd-toolbar">
+                    
+                        </ul>
+                    </div>
+                </div>
+                <SearchBox viewer={this.state.viewer} />
+
             </div>
         )
     }
@@ -72,12 +90,7 @@ class ExploreBox extends React.Component{
     // }
 
     initSeaDragonDZI(){
-        let self = this;
-
-        // let { id, tileSources } = this.props
-        // let image = "css/heididesigns/AQT_LA_TouchScreen_bg_v3.png" ;
-        //loadImage(image).then(data => {
-            self.viewer = OpenSeaDragon({
+        let viewer = OpenSeaDragon({
                 id: "openseadragon1", //id + "osd",
                 showNavigationControl: false,
                 prefixUrl: "css/seadragon_images/",
@@ -167,6 +180,7 @@ class ExploreBox extends React.Component{
                 }
             ],
             });
+            this.setState({viewer: viewer});
          //});
     }
 
