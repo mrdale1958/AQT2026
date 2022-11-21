@@ -57,6 +57,9 @@ DIV.movable {
  #ctpqr {
     float: left;
  }
+ #ctpHeader {
+    width:350px;
+ }
 #buttons {
     margin-left:75px;
     position:absolute;
@@ -533,11 +536,18 @@ left: 760px;
 }
 
 .searchIcon {
-    vertical-align: 68px;
-    margin-left: 540px;
+    font-size: 24pt;
+    vertical-align: 85px;
+    margin-left: 539px;
     margin-right: 40px;
+    background-color: rgb(86,12,112);
 }
 
+#searchBug {
+    float: left;
+    width: 44px;
+    height: 44px;
+}
 #search_input_box {
     display:inline;
     width: 816px;
@@ -551,6 +561,15 @@ left: 760px;
     height: 685px;
     margin: 44px 108px 0 0px;
 }
+#search_window_close_btn {
+    position: absolute;
+    right:0;
+    top:10;
+}
+#search_window_close_icon {
+    width:44px;
+    height:44px;
+}
 .results {
     margin: auto;
     margin-top: 10px;
@@ -559,11 +578,13 @@ left: 760px;
     max-height: 220px;
     border-radius: 10px;
     border-width: 0;
-    background-color: #f2f3f5;
-    width: 80vw;
+    color: #f2f3f5;
     display: block;
-  }
-  
+    background-color: rgb(86,12,112);
+}
+.results a {
+    color:orange;
+}  
   #result-description {
     margin-bottom:3px;
   }

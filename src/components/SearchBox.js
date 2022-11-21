@@ -13,13 +13,13 @@ class SearchBox extends React.Component{
     	this.doSearch = this.doSearch.bind(this);
     	this.onChange = this.onChange.bind(this);
     	this.onKeyPress = this.onKeyPress.bind(this);
+    	this.closeResults = this.closeResults.bind(this);
       this.state = {searching: false, results: false, value: ''};
     }
     doSearch = () => {
       this.setState({searching: false, results:false})
       console.log("searching for",this.state.value)
-      switch  (typeof(this.state.value)) {
-        case 'string':
+      if (isNaN(Number(this.state.value))) {
           console.log("searching for names including ", this.state.value)
           QuiltDataService.getName(this.state.value)
           .then(response => response.data.response.data)
@@ -29,17 +29,16 @@ class SearchBox extends React.Component{
 
           })
           .catch(error => console.log('error', error));
-          break
-        case 'number':
+        } else {
           console.log("searching for block number ", this.state.value)
           QuiltDataService.getBlock(this.state.value)
-          .then(response => response.data)
+          .then(response => response.data.response.data)
           .then(searchData => {
             console.log(JSON.stringify(searchData));
             this.setState({results: {'names': searchData}})
           })
           .catch(error => console.log('error', error));
-          break
+          
       }
     }
     buttonClickHandler = buttonMessage => {
@@ -67,6 +66,9 @@ class SearchBox extends React.Component{
       this.setState({ value: input });
       //this.keyboard.setInput(input);
     };
+    closeResults = () => {
+      this.setState({ value: '', searching: false, results: false})
+    }
     render() {
       if (this.state.searching) {
             return (
@@ -105,7 +107,7 @@ class SearchBox extends React.Component{
           console.log("trying to display", this.state.results);
           return(
             <div className="search_box">
-              <SearchResults results= {this.state.results}  searchTerm={this.state.value} clearOverlays={this.props.clearOverlays} addOverlay={this.props.addOverlay} showBlock={this.props.showBlock} />
+              <SearchResults results= {this.state.results}  closeResults={this.closeResults} searchTerm={this.state.value} clearOverlays={this.props.clearOverlays} addOverlay={this.props.addOverlay} showBlock={this.props.showBlock} />
 
             </div>
           );

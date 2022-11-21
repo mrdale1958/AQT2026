@@ -137,7 +137,10 @@ class BlockSearchResults extends React.Component{
             return(
             <div>
                  <div className="results" id="results-box">
-                    <div id="result-description" dangerouslySetInnerHTML={{__html: this.state.resultDescription}}></div>
+                 <div id={"search_window_close_btn"} onClick={this.props.closeResults}>
+					<img id={"search_window_close_icon"} src={"assets/images/icons/close.png"}/>
+				</div>
+                <div id="result-description" dangerouslySetInnerHTML={{__html: this.state.resultDescription}}></div>
                     <div id="result-list"><ul><div id="namesList" dangerouslySetInnerHTML={{__html: this.state.namesList}}></div></ul></div>
                 </div>
             </div>

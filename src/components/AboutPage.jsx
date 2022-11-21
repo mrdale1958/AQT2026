@@ -112,7 +112,7 @@ class AboutPage extends React.Component{
 	  return (
 	  	<div id="about">
 			<div className="ctpBanner">
-				<img src='assets/images/CTP_emergency_header_091322.jpg' />
+				<img id="ctpHeader" src='assets/images/CTP_emergency_header_091322.jpg' />
 			</div>
 	  		{activeBox}
 			<ChangeThePattern />
