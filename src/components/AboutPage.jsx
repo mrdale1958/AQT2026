@@ -6,7 +6,7 @@ var credits = [
 	{buttontext: "The Public Interactives Research Lab", text: "<b>School of Art, Humanities, and Technology, The University of Texas at Dallas</b><br>Principal Investigators: Anne Balsamo and Dale MacDonald<br>Research Faculty: Angela Ferraiolo <i>Sarah Lawrence College</i><br>Research Assistants: David Wilson, Leticia Ferreira De Souza, Sean Landers"},
 	{buttontext: "The Studio for Digital Humanities and Art", text: "<b>University of Iowa</b><br>Principal Investigator: Jon Winet<br>Research-Design Team: Mark NeuCollins, Heidi Wiren Bartlett"},
 	//{buttontext: "MATRIX: Center for Digital Humanities and Social Sciences", text: "<b>Michigan State University</b><br>Director:  Dean Rehberger<br>Director, The Quilt Index:  Marsha McDowell"},
-	{buttontext: "Generously supported by:", text: "The National AIDS Memorial<br>National Endowment for the Humanities<br>School of Art, Technology, and Emerging Communication, The University of Texas at Dallas<br>The University of Iowa"}
+	{buttontext: "Generously supported by:", text: "The National AIDS Memorial<br>National Endowment for the Humanities<br>School of Art, Humanities, and Technology, The University of Texas at Dallas<br>The University of Iowa"}
 	
 ];
 var creditsTitle = "AIDS Quilt Touch Team";
@@ -40,9 +40,8 @@ var facts = [
 	{text: "Viewing Time: 17 days (if only spending 30 seconds per panel "},
 	{text: "If the Quilt were laid out for display it would cover more than 1.3 million square feet."}, 
 	{text: "If a person spent only 1 minute visiting each panel, it would take 33 days to view the Quilt in its entirety."},
-	{text: "Names you may recognize on the Quilt: Arthur Ashe, tennis player - Mel Boozer, black & gay rights activist - Eazy E, rap artist - Max Robinson, newscaster - Willi Smith, fashion designer - Jermaine Stewart, singer -- Sylvester, singer - Pedro Zamora, AIDS activist, MTV's Real World …and more.  Legendary civil rights leader Rosa Parks made a panel for the Quilt, honoring her friend Debra Haines. "},
+	{text: "Names you may recognize on the Quilt: Arthur Ashe, tennis player | Mel Boozer, black & gay rights activist | Eazy E, rap artist | Max Robinson, newscaster | Willi Smith, fashion designer | Jermaine Stewart, singer | Sylvester, singer | Pedro Zamora, AIDS activist, MTV's Real World.  Legendary civil rights leader Rosa Parks made a panel for the Quilt, honoring her friend Debra Haines. "},
 	
-	{text: "Learn more at ChangeThePattern.org"},
 	];
 
 var factsTitle = "About The AIDS Memorial Quilt";
@@ -112,7 +111,9 @@ class AboutPage extends React.Component{
 
 	  return (
 	  	<div id="about">
-			<img src='assets/images/CTP_emergency_header_091322.jpg' />
+			<div className="ctpBanner">
+				<img src='assets/images/CTP_emergency_header_091322.jpg' />
+			</div>
 	  		{activeBox}
 			<ChangeThePattern />
 			<div id="infobuttons">

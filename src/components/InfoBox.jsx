@@ -6,7 +6,7 @@ class InfoBox extends React.Component{
 	render() {
 		var style = {
 			display: "block",
-    		width: "70%",
+    		width: "80%",
     		paddingLeft: "140px",
     		fontFamily: "gotham",
 

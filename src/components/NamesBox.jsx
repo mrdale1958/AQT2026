@@ -277,7 +277,7 @@ class NamesBox extends React.Component {
         //console.log("generating divs", firstRow, lastRow, cache_fetch_window, this.state.newTopRowP, this.state.topRow, this.state.divs);
         for (let i = firstRow; i < lastRow; i++) {
             moreDivs.push(
-                          <div className="nameRow">
+                          <div className="nameRow" key={'row'+i}>
                           {this.generateNextRow(i)}
                           </div>
                           

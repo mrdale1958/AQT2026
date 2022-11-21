@@ -9,7 +9,7 @@ class Info extends React.Component{
 	//const rawInfoMarkup = marked(this.props.mdtext, {renderer: new marked.Renderer(),sanitize: false});
 	//console.log(rawInfoMarkup);
 	var heading;
-	if (this.props.buttontext !== '') heading = <h2>{this.props.buttontext}</h2>;
+	if (this.props.buttontext !== undefined && this.props.buttontext !== '') heading = <h2>{this.props.buttontext}</h2>;
 	return (
 	  <div className="info">
 		{heading}
