@@ -28,7 +28,7 @@ class NameSearchResults extends React.Component{
 
     render() {
 
-        if (this.props.data.length){
+        if (this.props.data && this.props.data.length){
             let namesList = "";
             let names = this.props.data.map((datum) => {
                 namesList += "<li>" + datum.fieldData["Panel Listing"] +
@@ -73,7 +73,10 @@ class NameSearchResults extends React.Component{
                 this.props.viewer.viewport.zoomTo(FullSizeBlockZoomLevel);        
             return(
                 <div>
-                    <div className="ctp" >a list of names</div>
+                    <div class="results" id="results-box">
+                        <div id="result-description">{this.state.resultDescription}</div>
+                        <div id="result-list"><ul><div id="namesList">{namesList}</div></ul></div>
+                    </div>
                 </div>
             );
         } else {

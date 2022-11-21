@@ -4,12 +4,25 @@ const FullSizeBlockZoomLevel = 23;
 
 class BlockSearchResults extends React.Component{
     constructor(props) {
-      super(props);
-	  this.newRedRibbon = this.newRedRibbon.bind(this);
-	  this.showBlockData = this.showBlockData.bind(this);
-      this.onlyUnique = this.onlyUnique.bind(this);
+        super(props);
+        this.newRedRibbon = this.newRedRibbon.bind(this);
+        this.showBlockData = this.showBlockData.bind(this);
+        this.onlyUnique = this.onlyUnique.bind(this);
+        this.buildBlockLink = this.buildBlockLink.bind(this);
+        this.addNameToResults = this.addNameToResults.bind(this);
+        this.state = {
+            resultDescription: 'none', 
+            nameSearchResults: {}
+        }
     }
+     
+    buildBlockLink(blockNum) {
+        let paddedBlockNum = String(blockNum).padStart(4, "0");
+        // using blocknum to call flyToBlock because sometimes 0 padded strings get interpreted as octal
+        let blockLink = '<a href=# onClick="flyToBlock(' + blockNum + ')" >' + paddedBlockNum + '</a>';
+        return(blockLink);
     
+    }
     onlyUnique(value, index, self)  { 
         return self.indexOf(value) === index;
     }
@@ -23,22 +36,36 @@ class BlockSearchResults extends React.Component{
     }
 
     showBlockData(blockID) {
-
+        console.log("what is showBlockData Supposed to do?");
     }
 
-    render() {
-        if (this.props.data.length) {
+    addNameToResults(name, blockNumber)  {
+        let cleanName = name.trim().replace(/\*$/, '').trim();
+        let cleanBlockNumber = parseInt(blockNumber);
+        let nsr = this.state.nameSearchResults;
+        if (isNaN(cleanBlockNumber)) return;
+        if ( nsr[cleanName] == undefined) {
+            nsr[cleanName] = [ cleanBlockNumber ];
+        } else if ( ! nsr[cleanName].includes(cleanBlockNumber)) {
+            nsr[cleanName].push(cleanBlockNumber);
+        }
+        this.setState({nameSearchResults: nsr});
+    }
+    componentDidMount(){
+        if (this.props.data && this.props.data.length) {
             let namesList = "";
 			let blocks = this.props.data.map((datum) => {
                     namesList += "<li><a href=#" +
                     datum.fieldData["Block #"] + ">" +
                     datum.fieldData["Panel Listing"] + "</a></li>";
+                    this.addNameToResults(datum.fieldData["Panel Listing"],datum.fieldData["Block #"]);
+
                     return(parseInt(datum.fieldData["Block #"]));
                         });
                 // console.log("block count", blocks.length);
             let uniqueBlocks = blocks.filter(this.onlyUnique);
 			
-			this.props.clearOverlays();
+			//this.props.clearOverlays();
 			let overlayInfo = uniqueBlocks.map((blockNum)=> {
 				blockNum -= 1; // fix the mortals counting from 1
 				let column = blockNum % 100;
@@ -47,10 +74,10 @@ class BlockSearchResults extends React.Component{
 				let y = row / 100.0;
 				let ribbon = this.newRedRibbon(blockNum);
 
-				this.props.addOverlay({
-					element: ribbon,
-					location: new OpenSeadragon.Point(x,y),
-				})
+				//this.props.addOverlay({
+				//	element: ribbon,
+				//	location: new OpenSeadragon.Point(x,y),
+				//})
 				new OpenSeadragon.MouseTracker({
 					element: ribbon,
 					clickHandler: function(event) {
@@ -66,9 +93,53 @@ class BlockSearchResults extends React.Component{
                     this.props.showBlock(block);
                     
 			}
+            namesList = "";
+            let sortedNames = [];
+            for (var name in this.state.nameSearchResults)  {
+                sortedNames.push(name);
+            }
+            sortedNames.sort();
+    
+            for (var nameIndex in sortedNames)  {
+                let name = sortedNames[nameIndex];
+                if (this.state.nameSearchResults.hasOwnProperty(name)) {
+                    let blockList = "(";
+                    if (this.state.nameSearchResults[name].length === 1) {
+                       let blockLink = this.buildBlockLink(this.state.nameSearchResults[name][0]);
+                       blockList = blockList.concat(blockLink);                    
+                    } else {
+                        let sortedBlocks = this.state.nameSearchResults[name];
+                        sortedBlocks.sort(function(a,b){return(a-b)});
+                        for (var block=0; block<(sortedBlocks.length - 1); block++) {
+                            let blockLink = this.buildBlockLink(sortedBlocks[block]);
+                            blockList = blockList.concat(blockLink + ",");
+                            if ((block % 4) ===1) blockList = blockList.concat("<BR>");
+                        }
+                        block = this.state.nameSearchResults[name].length - 1;
+                        blockList = blockList.concat(this.buildBlockLink(this.state.nameSearchResults[name][block]));                    
+                    }
+                    blockList = blockList.concat(")");
+                    if (Object.keys(this.state.nameSearchResults).length === 1) {
+                        namesList = name + blockList;
+                    } else {
+                        namesList += '<li>' + name + blockList + '</li>';
+                    }
+                }
+            }
+            this.setState({resultDescription: 'Names(block number) matching &ldquo;' +  this.props.searchTerm + '&rdquo;'});
+            this.setState({namesList: namesList});
+        }
+    }
+
+    render() {
+        if (this.props.data && this.props.data.length) {
+        
             return(
             <div>
-                <div className="ctp" >a list of names and plocks</div>
+                 <div className="results" id="results-box">
+                    <div id="result-description" dangerouslySetInnerHTML={{__html: this.state.resultDescription}}></div>
+                    <div id="result-list"><ul><div id="namesList" dangerouslySetInnerHTML={{__html: this.state.namesList}}></div></ul></div>
+                </div>
             </div>
             )
         } else {
