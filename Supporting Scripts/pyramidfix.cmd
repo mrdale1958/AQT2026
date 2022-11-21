@@ -1,5 +1,5 @@
-for /D smallpyramid in *_files do (
-cd smallpyramid
+for /D %%G  in ("0*_files") do (
+cd %%G
 mklink /D 7 0
 mklink /D 8 1
 mklink /D 9 2

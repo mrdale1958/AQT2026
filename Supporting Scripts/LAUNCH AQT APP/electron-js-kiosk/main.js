@@ -10,7 +10,7 @@ function createWindow () {
   mainWindow = new BrowserWindow({skipTaskbar: true, movable: false, autoHideMenuBar: true, frameless: true,fullscreen: true, kiosk: true, width: 800, height: 600})
 
   // and load the index.html of the app.
-  mainWindow.loadURL('http:www.utdallas.edu/create/index.html')
+  mainWindow.loadURL('http:localhost:3000')
 
   // Open the DevTools.
   // mainWindow.webContents.openDevTools()
