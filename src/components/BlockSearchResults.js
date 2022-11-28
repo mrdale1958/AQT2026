@@ -96,7 +96,11 @@ class BlockSearchResults extends React.Component{
                     this.setState({resultDescription: "found " + "searchTerm" + " on block # " + block + "."});
                     this.props.showBlock(block);
                     
-			}
+			} else {
+                this.props.flyHome();
+                //this.props.viewer.viewport.panTo(new OpenSeadragon.Point(x,y), false);
+                //this.props.viewer.viewport.zoomTo(FullSizeBlockZoomLevel);
+            }
             namesList = [];
             let sortedNames = [];
             for (var name in this.state.nameSearchResults)  {

@@ -99,7 +99,7 @@ class SearchResults extends React.Component{
 		return (
 			<div>
 				
-				<BlockSearchResults data={blockData} searchTerm={this.props.searchTerm} closeResults={this.props.closeResults} clearOverlays={this.props.clearOverlays} addOverlay={this.props.addOverlay} showBlock={this.props.showBlock}/>
+				<BlockSearchResults flyHome={this.props.flyHome} data={blockData} searchTerm={this.props.searchTerm} closeResults={this.props.closeResults} clearOverlays={this.props.clearOverlays} addOverlay={this.props.addOverlay} showBlock={this.props.showBlock}/>
 				<NameSearchResults data={namesData} searchTerm={this.props.searchTerm} closeResults={this.props.closeResults} clearOverlays={this.props.clearOverlays} addOverlay={this.props.addOverlay} showBlock={this.props.showBlock}/>
 			</div>
 		);

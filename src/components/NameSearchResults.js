@@ -63,7 +63,7 @@ class NameSearchResults extends React.Component{
                     }
                 }); */
               
-                this.props.showBlock(true);
+                this.props.showBlock(blockNum);
                 //this.props.viewer.viewport.panTo(new OpenSeadragon.Point(x,y), false);
                 //this.props.viewer.viewport.zoomTo(FullSizeBlockZoomLevel);  
                 //this.setState({namesList: namesList});
@@ -72,10 +72,12 @@ class NameSearchResults extends React.Component{
     render() {
         if (this.props.data && this.props.data.length){     
             const namesList =  this.props.data.map((datum) => {
-                let cleanName = datum.fieldData["Panel Listing"].replace('*','');
-               let mykey = cleanName.concat(datum.fieldData["Panel Number"]);
+                const cleanName = datum.fieldData["Panel Listing"].replace('*','');
+                const mykey = cleanName.concat(datum.fieldData["Panel Number"]);
+                let panelIDDisplay = datum.fieldData["Panel Number"].split('-')[1];
+                if (panelIDDisplay === '1/8') panelIDDisplay = 'all';
                 return(<li key={mykey}>
-                    {cleanName} ({datum.fieldData["Panel Number"].split('-')[1]})
+                    {cleanName} ({panelIDDisplay})
                 </li>)
             });
             return(

@@ -23,9 +23,15 @@ class ExploreBox extends React.Component{
          super(props);
          this.state = {viewer: null };
          this.newRedRibbon = this.newRedRibbon.bind(this);
+         this.flyHome = this.flyHome.bind(this);
          this.showBlock = this.showBlock.bind(this);
          this.clearOverlays = this.clearOverlays.bind(this);
          this.addOverlay = this.addOverlay.bind(this);
+    }
+
+    flyHome() {
+        this.state.viewer.viewport.goHome(true);
+
     }
     clearOverlays() {
         this.state.viewer.clearOverlays();    
@@ -66,7 +72,7 @@ class ExploreBox extends React.Component{
                         </ul>
                     </div>
                 </div>
-                <SearchBox viewer={this.state.viewer} clearOverlays={this.clearOverlays} addOverlay={this.addOverlay} showBlock={this.showBlock} />
+                <SearchBox flyHome={this.flyHome} viewer={this.state.viewer} clearOverlays={this.clearOverlays} addOverlay={this.addOverlay} showBlock={this.showBlock} />
 
             </div>
         )

@@ -108,7 +108,7 @@ class SearchBox extends React.Component{
           console.log("trying to display", this.state.results);
           return(
             <div className="search_box">
-              <SearchResults results= {this.state.results}  closeResults={this.closeResults} searchTerm={this.state.value} clearOverlays={this.props.clearOverlays} addOverlay={this.props.addOverlay} showBlock={this.props.showBlock} />
+              <SearchResults flyHome={this.props.flyHome} results= {this.state.results}  closeResults={this.closeResults} searchTerm={this.state.value} clearOverlays={this.props.clearOverlays} addOverlay={this.props.addOverlay} showBlock={this.props.showBlock} />
 
             </div>
           );
