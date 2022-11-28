@@ -31,13 +31,7 @@ class NameSearchResults extends React.Component{
     }
     componentDidMount(){
         if (this.props.data && this.props.data.length){
-            let namesList = "";
-            let names = this.props.data.map((datum) => {
-                namesList += "<li>" + datum.fieldData["Panel Listing"] +
-                "(" + datum.fieldData["Panel Number"].charAt(datum.fieldData["Panel Number"].length - 1)+ ")</li>";
-                return(datum.fieldData["Panel Listing"]);        
-                
-            });
+            
             // let uniqueNames = names.filter(this.onlyUnique);
             // uniqueNames.map((datum) => {
             //         namesList += "<li>" + datum + "</li>";
@@ -72,11 +66,18 @@ class NameSearchResults extends React.Component{
                 this.props.showBlock(true);
                 //this.props.viewer.viewport.panTo(new OpenSeadragon.Point(x,y), false);
                 //this.props.viewer.viewport.zoomTo(FullSizeBlockZoomLevel);  
-                this.setState({namesList: namesList});
+                //this.setState({namesList: namesList});
             }
     }   
     render() {
         if (this.props.data && this.props.data.length){     
+            const namesList =  this.props.data.map((datum) => {
+                let cleanName = datum.fieldData["Panel Listing"].replace('*','');
+               let mykey = cleanName.concat(datum.fieldData["Panel Number"]);
+                return(<li key={mykey}>
+                    {cleanName} ({datum.fieldData["Panel Number"].split('-')[1]})
+                </li>)
+            });
             return(
                 <div>
                  <div className="results" id="results-box">
@@ -84,7 +85,7 @@ class NameSearchResults extends React.Component{
 					<img id={"search_window_close_icon"} src={"assets/images/icons/close.png"}/>
 				</div>
                 <div id="result-description" dangerouslySetInnerHTML={{__html: this.state.resultDescription}}></div>
-                    <div id="result-list"><ul><div id="namesList" dangerouslySetInnerHTML={{__html: this.state.namesList}}></div></ul></div>
+                    <div id="result-list"><ul><div id="namesList">{namesList}</div></ul></div>
                 </div>
                 </div>
             );

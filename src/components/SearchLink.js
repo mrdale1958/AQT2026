@@ -6,7 +6,7 @@ class SearchLink extends React.Component
 	{
 		return(  
 		<div 
-			className="letter searchIcon" >
+			className="letter" >
 			
 			
 		</div>

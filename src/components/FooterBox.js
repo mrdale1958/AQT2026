@@ -8,15 +8,15 @@ class FooterBox extends React.Component{
 		var homeStyle = { display : 'none' };
 		var homeDisplayStyle={ margin: "3px 6px -42px 26px" };
     	if (this.props.page === 'ABOUT') {
-			style = {  fill:"rgb(180, 40, 46)", left:"190px", zIndex: "-2"  };
+			style = {  fill:"rgb(180, 40, 46)", left:"203px", zIndex: "-2"  };
 			homeStyle=homeDisplayStyle;
 		}
     	else if (this.props.page === 'EXPLORE') {
-			style = {  fill:"rgb(86, 12, 112)", left:"500px"  };
+			style = {  fill:"rgb(86, 12, 112)", left:"543px"  };
 			homeStyle=homeDisplayStyle;
 		}
     	else if (this.props.page === 'NAMES'){
-			 style = {  fill:"rgb(209, 68, 20)", left:"814px"  };
+			 style = {  fill:"rgb(209, 68, 20)", left:"889px"  };
  			homeStyle=homeDisplayStyle;
  		}
     	else if (this.props.page === 'STORIES') {
