@@ -1,8 +1,8 @@
 d:
-cd AQTTable
+cd \AQTTable
 cd aqtserver
-node server.js
+start /B node server.js
 cd ..\aqt_cra2022
-yarn start
+start /B yarn start
 cd "Supporting Scripts\LAUNCH AQT APP\electron-js-kiosk"
-yarn start
+start /B yarn start

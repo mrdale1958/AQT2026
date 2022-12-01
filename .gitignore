@@ -12,3 +12,7 @@ Supporting Scripts/LAUNCH AQT APP/electron-js-kiosk/package-lock.json
 node_modules
 public/assets/threads/aids-activism/audio
 pyramids6000/*_files
+public/pyramids6000
+public/pyramids6000/*.dzi
+
+public/uber_quilt_100x60.dzi

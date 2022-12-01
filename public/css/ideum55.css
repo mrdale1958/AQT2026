@@ -7,6 +7,11 @@ body {
     margin: 0px;
 }
 
+#ctpqr {
+    margin-top: -25px;
+    padding: 10px;
+}
+
 DIV.movable {
     position:relative;
 }
