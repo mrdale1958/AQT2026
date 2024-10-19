@@ -6,11 +6,27 @@ const {app, BrowserWindow} = require('electron')
 let mainWindow
 
 function createWindow () {
-  // Create the browser window.
-  mainWindow = new BrowserWindow({skipTaskbar: true, movable: false, autoHideMenuBar: true, frameless: true,fullscreen: true, kiosk: true, width: 800, height: 600})
+  // Create the browser window.npm install electron -gh
+  mainWindow = new BrowserWindow({skipTaskbar: true, movable: false,
+        autoHideMenuBar: true, frameless: true,fullscreen: true, 
+        kiosk: true, width: 1920, height: 1080});
+ 
+ // bypass cors
+ mainWindow.webContents.session.webRequest.onBeforeSendHeaders(
+  (details, callback) => {
+    callback({ requestHeaders: { Origin: '*', ...details.requestHeaders } });
+  },
+);
 
-  // and load the index.html of the app.
-  mainWindow.loadURL('http:localhost:3000')
+mainWindow.webContents.session.webRequest.onHeadersReceived((details, callback) => {
+  callback({
+    responseHeaders: {
+      'Access-Control-Allow-Origin': ['*'],
+      ...details.responseHeaders,
+    },
+  });
+});       // and load the index.html of the app.
+  mainWindow.loadURL('http://localhost:3000')
 
   // Open the DevTools.
   // mainWindow.webContents.openDevTools()
