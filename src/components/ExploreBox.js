@@ -229,9 +229,12 @@ class ExploreBox extends React.Component{
 //ExploreBox.defaultProps = { id:            "2012",
 //                tileSources:   "dz.xml"
 //                }
-ExploreBox.defaultProps = { id:            "2023",
-              tileSources:  "https://aidsquilttouch.org/pyramids/uber_quilt.dzi"
-               }
+//ExploreBox.defaultProps = { id:            "2023",
+//              tileSources:  "https://aidsquilttouch.org/pyramids/uber_quilt.dzi"
+//               }
+ExploreBox.defaultProps = { id:            "2024",
+                tileSources:  "https://aidsquilttouch.org/pyramids/uber_quilt_100x61.dzi"
+                 }
 //ExploreBox.defaultProps = { id:            "2021",
  //               tileSources:  "pyramids6000/uber_quilt_19.dzi"
  //               }
