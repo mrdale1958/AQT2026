@@ -3,8 +3,9 @@ body {
     height: 100%;
     background-color: transparent;
     background-repeat:no-repeat;
-    background-image: url("heididesigns/AQT_LA_TouchScreen_bg_v3.png");    
-    margin: 0px;
+    background-image: url('/assets/images/backgrounds/AIDS_Quilt_Touch_background_112924.png');
+/*     background-image: url("heididesigns/AQT_LA_TouchScreen_bg_v3.png");    
+ */    margin: 0px;
 }
 
 #ctpqr {
@@ -44,7 +45,7 @@ DIV.movable {
 
 
 .aboutBtn {
-    background-color: rgb(180,40,46);
+    background-color: rgb(255,255,255);
      display: inline-block;
   
 
@@ -84,7 +85,7 @@ DIV.movable {
     height: 100px; 
     /*width:100%;*/
     position: relative;
-    left: 481px;
+    left: 788px;
     bottom: 0; 
 
 }
@@ -100,7 +101,7 @@ DIV.movable {
 
 
 .exploreBtn {
-    background-color: rgb(86,12,112);
+    background-color: rgb(255,255,255);
     display: inline-block;
  
 }
@@ -110,6 +111,7 @@ DIV.movable {
 }
 
 .factsinner {
+    margin-top: -12px !important;
     background-color:rgb(3,103,70);
 }
 
@@ -123,8 +125,9 @@ DIV.movable {
     background-color: transparent;
     background-repeat:no-repeat;
     border-style: none;
-    background-image: url("heididesigns/AQT_LA_TouchScreen_logo_v3-01.png");
-    background-size: contain;
+    background-image: url('/assets/images/backgrounds/AIDS_Quilt_Touch_background_112924.png');
+/*     background-image: url("heididesigns/AQT_LA_TouchScreen_logo_v3-01.png");
+ */    background-size: contain;
     width: 108px;
     height:105px;
     top: 30px;
@@ -148,16 +151,17 @@ DIV.movable {
 
 .innerNaviBtn {
     color: rgb(255,255,255);
-    font-family: 'gotham medium', 'gotham-medium';
+    font-family: 'futura medium';
     font-size: 30pt;
        width: 351px;
     height: 107px;
     margin: 12px 0px 12px 0px;
     border-style: none;
+    background-color: transparent;
 }
 
 .namesBtn {
-    background-color: rgb(209, 68, 20);
+    background-color: rgb(255,255,255);
     display: inline-block;
 
 }
@@ -168,13 +172,15 @@ DIV.movable {
 }
 
 .naviBtn {
-    color: rgb(255,255,255);
-    font-family: gotham;
+    color: rgb(000);
+    font-family: futura;
     font-size: 30pt;
     width: 303px;
     height: 107px;
     margin: 3px 20px 0px 20px;
-    border-style: none;
+    border-width: 2px;
+    border-color: rgb(79,79,79);
+    border-radius: 13px;
 }
 .naviBtn.home {
     font-size: 34pt;
@@ -219,17 +225,20 @@ DIV.movable {
  ****************************************/
 
 #splash {
-    background-image: "heididesigns/AQT_LA_TouchScreen_HOME_v4.png";    
-}
+    background-image: url('/assets/images/backgrounds/AIDS_Quilt_Touch_background_112924.png');
+/*     background-image: "heididesigns/AQT_LA_TouchScreen_HOME_v4.png";    
+ */}
 
 .thin_title {
-    font-family: 'gotham book', 'gotham-book';
+    font-family: 'futura condensed medium';
+    color: white;
     font-size: 110pt;
     margin: 0px 60px 0px 0px ;
 }
 
 .thick_title {
-    font-family: 'gotham medium', 'gotham-medium';
+    font-family: 'futura';
+    color: white;
     font-size: 110pt;
     margin: 0px 38px 0px 0px ;
 }
@@ -251,7 +260,7 @@ DIV.movable {
     /*position:absolute;*/
     top: 664px;
     left: 120px;    
-    font-family: 'gotham book', 'gotham-book';
+    font-family: 'futura';
     font-size: 24pt;
     color: rgb(175,38,38);
      /*display: none;*/
@@ -270,7 +279,7 @@ DIV.movable {
     width:100%;
     height: 872px;
     color: white;
-    font-family: 'gotham book', 'gotham-book';
+    font-family: 'futura';
     font-size:20pt;
     z-index: 1000;
    
@@ -414,7 +423,7 @@ DIV.movable {
     display: inline-block;
     color: rgb(255,255,255);
     margin-right: 20px;
-    font-family: 'gotham book', 'gotham-book';
+    font-family: 'futura';
 }
 
 #namedBack {
@@ -430,7 +439,7 @@ DIV.movable {
      width: 100%;
      height: 872px;
      color: white;
-     font-family: 'gotham book', 'gotham-book';
+     font-family: 'futura';
      font-size: 15pt;
      z-index: 1000;
 }
@@ -552,10 +561,13 @@ left: 760px;
 .searchIcon {
     font-size: 24pt;
     vertical-align: 85px;
-    left: 701px;
+    left: 1005px;
     position: relative;
     top:53px;
-    background-color: rgb(86,12,112);
+    background-color: white;
+    border-width: 2px;
+    border-color: rgb(79,79,79);
+    border-radius: 13px;
 }
 
 #searchBug {
@@ -600,7 +612,7 @@ left: 760px;
     top: -7px;
     left: 143px;
     width:1400px;
-    font-family: 'gotham book', 'gotham-book';
+    font-family: 'futura';
     font-size: 12pt;
 }
 .results button {
@@ -610,7 +622,7 @@ left: 760px;
     background: transparent;
     margin: 0;
     padding: 0;
-    font-family: 'gotham book', 'gotham-book';
+    font-family: 'futura';
     font-size: 12pt;
 }  
 .blockListItem {
@@ -672,11 +684,12 @@ left: 760px;
 
 #about {
     /*display:none;*/
-	background-color: rgb(180,40,46);
+    background-image: url('/assets/images/backgrounds/AIDS_Quilt_Touch_background_112924.png');
+	/* background-color: rgb(180,40,46); */
 	 width: 100%;
 	 height: 872px;
 	 color: white;
-	 font-family: 'gotham book', 'gotham-book';
+	 font-family: 'futura';
 	 font-size: 18pt;
 	 z-index: 1000;
 	 /*float: right;*/
@@ -690,8 +703,8 @@ left: 760px;
     margin-block-end: 0em;
 }
 #about h2{
-    margin-block-start: 0em;
-}
+/*     margin-block-start: 0em;
+ */}
 #factsbox {
     padding-left: 140px;
 
@@ -730,11 +743,17 @@ left: 760px;
 
 #infobuttons {
     background-color: transparent;
+    background-image: url('/assets/images/backgrounds/AIDS_Quilt_Touch_subbuttons_112924.png');
+    background-repeat: no-repeat;
     width:360px;
     position: absolute;
     top: 340px;
-    left: 1570px;
+    left: 1545px;
  
+}
+
+.info h2 {
+    margin-top: 50px;
 }
 
 /****************************************
@@ -811,7 +830,7 @@ left: 760px;
      width: 100%;
      height: 872px;
      color: white;
-     font-family: 'gotham book', 'gotham-book';
+     font-family: 'futura';
      font-size: 18pt;
      z-index: 1000;
      /*float: right;*/

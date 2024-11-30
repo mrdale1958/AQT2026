@@ -6,21 +6,21 @@ class FooterBox extends React.Component{
     render() {
     	var style = { display : 'none' };
 		var homeStyle = { display : 'none' };
-		var homeDisplayStyle={ margin: "3px 6px -42px 26px" };
+		var homeDisplayStyle={ margin: "3px 6px -32px -1633px" };
     	if (this.props.page === 'ABOUT') {
-			style = {  fill:"rgb(180, 40, 46)", left:"203px", zIndex: "-2"  };
+			style = {  fill:"rgb(255, 255, 255)", borderRadius:"13px", left:"203px", zIndex: "-2"  };
 			homeStyle=homeDisplayStyle;
 		}
     	else if (this.props.page === 'EXPLORE') {
-			style = {  fill:"rgb(86, 12, 112)", left:"543px"  };
+			style = {  fill:"rgb(255, 255, 255)", borderRadius:"13px", left:"543px"  };
 			homeStyle=homeDisplayStyle;
 		}
     	else if (this.props.page === 'NAMES'){
-			 style = {  fill:"rgb(209, 68, 20)", left:"889px"  };
+			 style = {  fill:"rgb(255, 255, 255)", borderRadius:"13px", left:"889px"  };
  			homeStyle=homeDisplayStyle;
  		}
     	else if (this.props.page === 'STORIES') {
-			style = {  fill:"rgb(3,103,70)", left:"1130px"  };
+			style = {  fill:"rgb(255, 255, 255)", borderRadius:"13px", left:"1130px"  };
 			homeStyle= homeDisplayStyle ;
 		}
     	var triangleStyle = { strokeWidth: "px"};
@@ -30,7 +30,7 @@ class FooterBox extends React.Component{
 		  			<polygon points="0,0 54,0 27,50" style={triangleStyle} />
 				</svg>;
 		var home=
-				<img alt='' src="css/heididesigns/AQT_LA_TouchScreen_logo_v3-01.png" style= {homeStyle} onClick={() => this.props.onClick('AQTTable')}/>;
+				<img alt='' src="/assets/images/icons/AIDS_Quilt_Touch_homebutton_112924.png" style= {homeStyle} onClick={() => this.props.onClick('AQTTable')}/>;
 	  return (
 	  		<div className="button_holder">
  				{triangle}
