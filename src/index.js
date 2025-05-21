@@ -1,5 +1,6 @@
 // the client-side entry point for webpack, 
 // where we “hydrate” the HTML rendered on the server-side.
+import { ConfigProvider } from './ConfigContext';
 import AQTTable from './components/Table.jsx';
 import './index.css';
 import reportWebVitals from './reportWebVitals';
@@ -8,7 +9,9 @@ import { createRoot } from 'react-dom/client';
 const container = document.getElementById('aqttable');
 const root = createRoot(container); // createRoot(container!) if you use TypeScript
 root.render(
+  <ConfigProvider>
   <AQTTable />
+  </ConfigProvider>
 );
 //root.render(<React.StrictMode>
 //  <AQTTable />

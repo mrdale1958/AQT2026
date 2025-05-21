@@ -1,52 +1,38 @@
-import React from 'react';
-//import NavButton from './NavButton.js';
+import React, { useContext } from 'react';
+import { ConfigContext } from '../ConfigContext';
+import footerContent from '../locale/en/footer.json';
 
-class FooterBox extends React.Component{
-	
-    render() {
-    	var style = { display : 'none' };
-		var homeStyle = { display : 'none' };
-		var homeDisplayStyle={ margin: "3px 6px -32px -1633px" };
-    	if (this.props.page === 'ABOUT') {
-			style = {  fill:"rgb(255, 255, 255)", borderRadius:"13px", left:"203px", zIndex: "-2"  };
-			homeStyle=homeDisplayStyle;
-		}
-    	else if (this.props.page === 'EXPLORE') {
-			style = {  fill:"rgb(255, 255, 255)", borderRadius:"13px", left:"543px"  };
-			homeStyle=homeDisplayStyle;
-		}
-    	else if (this.props.page === 'NAMES'){
-			 style = {  fill:"rgb(255, 255, 255)", borderRadius:"13px", left:"889px"  };
- 			homeStyle=homeDisplayStyle;
- 		}
-    	else if (this.props.page === 'STORIES') {
-			style = {  fill:"rgb(255, 255, 255)", borderRadius:"13px", left:"1130px"  };
-			homeStyle= homeDisplayStyle ;
-		}
-    	var triangleStyle = { strokeWidth: "px"};
+const FooterBox = ({ page, onClick }) => {
+  const { navButtons, homeButton } = useContext(ConfigContext);
 
-    	var triangle = 
-    			<svg className="triangle" style={style}>
-		  			<polygon points="0,0 54,0 27,50" style={triangleStyle} />
-				</svg>;
-		var home=
-				<img alt='' src="/assets/images/icons/AIDS_Quilt_Touch_homebutton_112924.png" style= {homeStyle} onClick={() => this.props.onClick('AQTTable')}/>;
-	  return (
-	  		<div className="button_holder">
- 				{triangle}
-				<button className="naviBtn aboutBtn" onClick={() => this.props.onClick('ABOUT')}>ABOUT</button>
-	            <button className="naviBtn exploreBtn" onClick={() => this.props.onClick('EXPLORE')}>EXPLORE</button>
-				<button className="naviBtn namesBtn" onClick={() => this.props.onClick('NAMES')}>NAMES</button>
+  // Determine triangle and home button classes
+  const triangleClass = page ? `footer-triangle ${page}` : 'footer-triangle hide';
+  const homeClass = page ? 'footer-home' : 'footer-home hide';
 
-				{home}
-            </div>
-            );
-	}
-}
- 	//<!--
-	           //	<button className="naviBtn namesBtn" onClick={() => this.props.onClick('NAMES')}>NAMES</button>
-	           // <button className="naviBtn storiessBtn" onClick={() => this.props.onClick('STORIES')}>STORIES</button>
-	           // -->
-			   export default FooterBox;
+  return (
+    <div className="button_holder">
+      <svg className={triangleClass}>
+        <polygon points="0,0 54,0 27,50" style={{ strokeWidth: "px" }} />
+      </svg>
+      {navButtons.map(btn => (
+        <button
+          key={btn.key}
+          className={`naviBtn ${btn.className}`}
+          onClick={() => onClick(btn.route)}
+        >
+          {footerContent[btn.labelKey]}
+        </button>
+      ))}
+      <img
+        alt={footerContent.homeAlt}
+        src={homeButton.icon}
+        className={homeClass}
+        onClick={() => onClick(homeButton.route)}
+      />
+    </div>
+  );
+};
+
+export default FooterBox;
 
 

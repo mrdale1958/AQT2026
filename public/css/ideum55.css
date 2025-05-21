@@ -1044,3 +1044,27 @@ footer{
 #innerMain{
 	height:845px;
 }
+
+/* Triangle indicator for active page */
+.footer-triangle {
+  position: relative;
+  fill: #fff;
+  border-radius: 13px;
+  z-index: -2;
+  display: block;
+}
+
+.footer-triangle.ABOUT { left: 203px; }
+.footer-triangle.EXPLORE { left: 543px; }
+.footer-triangle.NAMES { left: 889px; }
+.footer-triangle.STORIES { left: 1130px; }
+.footer-triangle.hide { display: none; }
+
+/* Home button style when active */
+.footer-home {
+  margin: 3px 6px -32px -1633px;
+  display: block;
+}
+.footer-home.hide {
+  display: none;
+}

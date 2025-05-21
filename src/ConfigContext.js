@@ -5,6 +5,18 @@ const config = {
   blockCount: 6000,
   namesUrl: "all.json",
   // ...other config values
+
+  navButtons: [
+    { key: 'about', className: 'aboutBtn', route: 'ABOUT', labelKey: 'about' },
+    { key: 'explore', className: 'exploreBtn', route: 'EXPLORE', labelKey: 'explore' },
+    { key: 'names', className: 'namesBtn', route: 'NAMES', labelKey: 'names' },
+    { key: 'stories', className: 'storiesBtn', route: 'STORIES', labelKey: 'stories' }
+  ],
+  homeButton: {
+    icon: '/assets/images/icons/AIDS_Quilt_Touch_homebutton_112924.png',
+    route: 'AQTTable',
+    homeAlt: 'Home',
+  }
 };
 
 export const ConfigContext = createContext(config);
