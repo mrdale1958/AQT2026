@@ -1,24 +1,15 @@
 import React from 'react';
 import InfoList from './InfoList.js';
 
+const InfoBox = ({ title, subtitle, info, video }) => (
+  <div className="info-box">
+    <h1>{title}</h1>
+    <h2>{subtitle}</h2>
+    <InfoList info={info} />
+    {video && (
+      <div className="info-video" dangerouslySetInnerHTML={{ __html: video }} />
+    )}
+  </div>
+);
 
-class InfoBox extends React.Component{
-	render() {
-		var style = {
-			display: "block",
-    		width: "73%",
-    		paddingLeft: "140px",
-    		fontFamily: "gotham",
-
-		};
-	  return (
-		<div style={style} >
-			<h1>{this.props.title}</h1>
-			<h2>{this.props.subtitle}</h2>
-			<InfoList info={this.props.info}/>
-		</div>
-	  );
-	}
-}
-
-export default  InfoBox;
+export default InfoBox;

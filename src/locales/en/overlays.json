@@ -1,0 +1,32 @@
+[
+  {
+    "id": "overlay2052",
+    "x": 0.5100,
+    "y": 0.2001,
+    "lastx": 0.4100,
+    "lasty": 0.3001,
+    "width": 0.0100,
+    "height": 0.0100,
+    "className": "highlight"
+  },
+  {
+    "id": "overlay4483",
+    "x": 0.8200,
+    "y": 0.4400,
+    "lastx": 0.7200,
+    "lasty": 0.5400,
+    "width": 0.0100,
+    "height": 0.0100,
+    "className": "highlight"
+  },
+  {
+    "id": "overlay4460",
+    "x": 0.5900,
+    "y": 0.4400,
+    "lastx": 0.4900,
+    "lasty": 0.5400,
+    "width": 0.0100,
+    "height": 0.0100,
+    "className": "highlight"
+  }
+]

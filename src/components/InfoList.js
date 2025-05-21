@@ -1,23 +1,16 @@
 import React from 'react';
 import Info from './Info.js';
 
-class InfoList extends React.Component{
-	
-    render() {		var fauxkey = 0;
-		var infoNodes = this.props.info.map(
-			function (infoblob) {
-				return (
-				<Info key={fauxkey++} buttontext={infoblob.buttontext} mdtext={infoblob.text} >
-				</Info>
-				);
-			}
-		);
-		return (
-			<div className="infoList">
-				{infoNodes}
-			</div>
-		);
-	}
-};
+const InfoList = ({ info }) => (
+  <div className="infoList">
+    {info.map((infoblob, idx) => (
+      <Info
+        key={infoblob.id || idx}
+        buttontext={infoblob.buttontext}
+        mdtext={infoblob.text}
+      />
+    ))}
+  </div>
+);
 
-export default  InfoList;
+export default InfoList;

@@ -1,46 +1,43 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import InfoBox from './InfoBox.jsx';
 import facts from '../locales/en/aboutFacts.js';
 import histories from '../locales/en/aboutHistories.js';
 import credits from '../locales/en/aboutCredits.js';
+import aboutSections from '../locales/en/aboutSections.json';
+import { ConfigContext } from '../ConfigContext';
 
-const factsTitle = "About The AIDS Memorial Quilt";
-const factsSubTitle = "as of Winter 2024";
-const historiesTitle = "History of the AIDS Memorial Quilt";
-const historiesSubTitle = "as of Winter 2024";
-const creditsTitle = "AIDS Quilt Touch Team";
-const creditsSubTitle = "";
+const infoMap = {
+  FACTS: facts,
+  HISTORY: histories,
+  CREDITS: credits
+};
 
 const AboutPage = () => {
-  const [infoblock, setInfoblock] = useState('FACTS');
+  const { aboutSectionsOrder } = useContext(ConfigContext);
+  const [infoblock, setInfoblock] = useState(aboutSectionsOrder[0] || 'FACTS');
 
-  let info, title, subtitle, video;
-  if (infoblock === 'FACTS') {
-    info = facts;
-    title = factsTitle;
-    subtitle = factsSubTitle;
-  } else if (infoblock === 'HISTORY') {
-    info = histories;
-    title = historiesTitle;
-    subtitle = historiesSubTitle;
-  } else if (infoblock === 'CREDITS') {
-    info = credits;
-    title = creditsTitle;
-    subtitle = creditsSubTitle;
-    video = '<iframe ... />';
-  } else {
-    info = [{ text: 'wtf' }];
-    title = 'WTF';
-    subtitle = 'sWTF';
-  }
-
+  const section = aboutSections[infoblock] || {};
+  const info = infoMap[infoblock] || [{ text: 'wtf' }];
+  const video = infoblock === 'CREDITS' ? '<iframe ... />' : undefined;
+ 
   return (
     <div id="about">
-      <InfoBox info={info} title={title} subtitle={subtitle} video={video} />
+      <InfoBox
+        info={info}
+        title={section.title || 'WTF'}
+        subtitle={section.subtitle || 'sWTF'}
+        video={video}
+      />
       <div id="infobuttons">
-        <button className="innerNaviBtn factsinner" onClick={() => setInfoblock('FACTS')}>FACTS</button>
-        <button className="innerNaviBtn historyinner" onClick={() => setInfoblock('HISTORY')}>HISTORY</button>
-        <button className="innerNaviBtn creditsinner" onClick={() => setInfoblock('CREDITS')}>CREDITS</button>
+        {aboutSectionsOrder.map(key => (
+          <button
+            key={key}
+            className={`innerNaviBtn ${key.toLowerCase()}inner`}
+            onClick={() => setInfoblock(key)}
+          >
+            {aboutSections[key]?.buttonLabel || key}
+          </button>
+        ))}
       </div>
     </div>
   );

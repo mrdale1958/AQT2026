@@ -1,22 +1,16 @@
 import React from 'react';
-//import marked from 'react-marked';
+import DOMPurify from 'dompurify';
 
+const Info = ({ buttontext, mdtext }) => {
+  const heading = buttontext ? <h2>{buttontext}</h2> : null;
+  const cleanHtml = DOMPurify.sanitize(mdtext);
 
-class Info extends React.Component{
-	
-    render() {
-
-	//const rawInfoMarkup = marked(this.props.mdtext, {renderer: new marked.Renderer(),sanitize: false});
-	//console.log(rawInfoMarkup);
-	var heading;
-	if (this.props.buttontext !== undefined && this.props.buttontext !== '') heading = <h2>{this.props.buttontext}</h2>;
-	return (
-	  <div className="info">
-		{heading}
-		<div dangerouslySetInnerHTML={{__html: this.props.mdtext}} />
-	  </div>
-	);
-  }
+  return (
+    <div className="info">
+      {heading}
+      <div dangerouslySetInnerHTML={{ __html: cleanHtml }} />
+    </div>
+  );
 };
-export default  Info;
-				
+
+export default Info;
