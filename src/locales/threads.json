@@ -1,0 +1,47 @@
+{
+  "type": "threads",
+  "threads": [
+    {
+      "titleText": "Aids & Activism",
+      "slides": [
+        {
+          "orientation": "horizontal",
+          "backgroundImage": "assets/images/backgrounds/workroom_bak.jpg",
+          "titleText": "Aids & Activism"
+        },
+        {
+          "orientation": "horizontal",
+          "backgroundImage": "assets/images/backgrounds/workroom_bak_dark.jpg",
+          "textBlock": [
+            "The history of the AIDS Quilt is deeply intertwined with  AIDS activism. The Quilt has always served both as a space of memorialization and as a tool to pressure government and pharma to create just policies.",
+            "When displayed in the Washington Mall, the Quilt literally laid down a body count at the feet of politicians, urging them to address a global crisis affecting all."
+          ]
+        },
+        {
+          "orientation": "horizontal",
+          "backgroundImage": "assets/images/backgrounds/sewing_machines_bak_dark.jpg",
+          "textBlock": [
+            "People deeply engaged in the early fight for HIV/AIDS rights are commemorated in the Quilt. Learn about their stories by following this thread."
+          ]
+        },
+        {
+          "orientation": "horizontal",
+          "backgroundImage": "assets/images/backgrounds/sewing_machines_bak_dark.jpg",
+          "headingText": "Roger Gail Lyon",
+          "audioFile": "assets/threads/aids-activism/audio/Roger.mp3",
+          "quotes": [
+            {
+              "quoteText": [
+                "Roger Gail Lyon should be remembered as an AIDS activist.  He was one of the first in San Francisco to die of AIDS.  While others were hiding in the shadows, Roger stood forth and told the world that he had AIDS.  His courage convinced others to do the same…He was featured on the cover of Physicians Magazine at a time when others would only do so with their identities concealed.  Roger was dying but even then, he continued to open his life to the world in the hopes of a cure someday for others.  His panel and other belongings are now at the Smithsonian so the world will know what this man did in the fight to end AIDS."
+              ],
+              "quoteByline": "Gert McMullin"
+            }
+          ],
+          "image": "assets/threads/aids-activism/images/1_roger_gail_lyon.jpg"
+        }
+        // ... (continue with the rest of your slides and threads, following this structure)
+      ]
+    }
+    // ... (continue with the rest of your threads)
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "tours",
+  "tours": [
+    {
+      "url": "https://player.vimeo.com/external/218227290.hd.mp4?s=f0fe76780198b13a8dbb80ec8d36c7462ded6aa5&profile_id=119",
+      "title": "THE ORIGINS OF THE QUILT AND ITS GROWTH OVER TIME",
+      "thumbnail": "tourbuttons/Tour1.jpg"
+    },
+    {
+      "url": "https://player.vimeo.com/external/217741918.hd.mp4?s=58d68560d5d9e159c35083102a6009348f56c514&profile_id=119",
+      "title": "CLARISSA CRABTREE - TENDING THE QUILT WITH PASSION",
+      "thumbnail": "tourbuttons/ClarissaCrabtree.jpg"
+    },
+    {
+      "url": "https://player.vimeo.com/external/217741791.hd.mp4?s=3fa578174599ea0bbb81292befa5d1b76d873e5b&profile_id=119",
+      "title": "SALLY HIPSCHER - FOSTERING A NEW GENERATION OF AIDS ACTIVISTS",
+      "thumbnail": "tourbuttons/SallyHipscher.jpg"
+    }
+  ]
+}
