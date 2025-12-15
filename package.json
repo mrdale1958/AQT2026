@@ -1,7 +1,7 @@
 {
-  "name": "aqttable",
+  "name": "aqt2026",
   "version": "1.1.0",
-  "description": "reactjs tabletop interface to AIDS Memorial Quilt data",
+  "description": "AQT 2026 Application",
   "main": "index.js",
   "homepage": "./",
   "scripts": {
@@ -85,10 +85,6 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  },
-  "repository": {
-    "type": "git",
-    "url": "git://github.com/UTDATECPIRL/AQTTable/repository.git"
   },
   "devDependencies": {
     "@babel/preset-es2015": "^7.0.0-beta.53",
